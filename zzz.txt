@@ -1,0 +1,80 @@
+<script>
+    function setActive(element) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      element.classList.add('active');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPage = window.location.pathname.split("/").pop();
+      const storedPage = localStorage.getItem("activeNav");
+
+      if (currentPage === storedPage) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          if (btn.onclick && btn.onclick.toString().includes(currentPage)) {
+            btn.classList.add('active');
+          }
+        });
+      }
+    });
+
+    // Archive button logic
+    document.querySelectorAll('.archive-btn').forEach(btn => {
+        btn.addEventListener('click', function (event) {
+        event.stopPropagation();
+        const siteId = this.getAttribute('data-site-id');
+        const row = document.querySelector(`tr[data-site-id="${siteId}"]`);
+        if (row) {
+            const statusCell = row.querySelector('td:nth-child(3) span');
+            if (statusCell) {
+            statusCell.textContent = "archived";
+            statusCell.className = "inline-block rounded-md bg-gray-300 px-3 py-1 text-gray-500 font-semibold text-sm select-none";
+            }
+            const menu = this.closest('.absolute');
+            if (menu) menu.classList.add('hidden');
+        }
+        });
+    });
+
+    // Dropdown menu toggle
+    function toggleMenu(id) {
+        const menu = document.getElementById(id);
+        const isHidden = menu.classList.contains("hidden");
+        document.querySelectorAll("[id^='menu-']").forEach(el => el.classList.add("hidden"));
+        if (isHidden) {
+        menu.classList.remove("hidden");
+        } else {
+        menu.classList.add("hidden");
+        }
+    }
+
+    window.addEventListener("click", (e) => {
+        if (!e.target.closest("[aria-haspopup='true']") && !e.target.closest("[role='menu']")) {
+        document.querySelectorAll("[id^='menu-']").forEach(el => el.classList.add("hidden"));
+        }
+    });
+
+    // Navigation button active state
+    function setActive(element) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-[#2f6e3f]', 'text-white');
+        btn.classList.add('text-black');
+        });
+        element.classList.remove('text-black');
+        element.classList.add('bg-[#2f6e3f]', 'text-white');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const currentPage = window.location.pathname.split("/").pop();
+        const storedPage = localStorage.getItem("activeNav");
+        if (currentPage === storedPage) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            if (btn.onclick && btn.onclick.toString().includes(currentPage)) {
+            btn.classList.remove('text-black');
+            btn.classList.add('bg-[#2f6e3f]', 'text-white');
+            }
+        });
+        }
+    });
+    </script>

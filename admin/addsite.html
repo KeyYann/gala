@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>GALA | Add New Site</title>
+        <link rel="icon" href="assets/img/branding/wordmark.png" type="image/png" />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.css">
+        <script src="https://cdn.jsdelivr.net/npm/pannellum/build/pannellum.js"></script>
+    </head>
+
+    <body class="admin-body addsite-page">
+        <header class="admin-header">
+            <div class="header-brand">
+                <img src="./assets/img/branding/wordmark.png" alt="G ALA Logo" width="70" height="50" />
+                <h1 class="dashboard-title">Administrator Dashboard</h1>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <nav class="admin-sidebar">
+                <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'index.html'); window.location.href='index.html';">
+                    <i class="fas fa-map-marker-alt"></i><span>Manage Sites</span>
+                </button>
+                <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'addsite.html'); window.location.href='addsite.html';">
+                    <i class="fas fa-plus"></i><span>Add New Site</span>
+                </button>
+                <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'reports-analytics.html'); window.location.href='reports-analytics.html';">
+                    <i class="fas fa-chart-bar"></i><span>Reports & Analytics</span>
+                </button>
+                <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'edit-profile.html'); window.location.href='edit-profile.html';">
+                    <i class="fas fa-user-cog"></i><span>Edit Profile</span>
+                </button>
+
+                <!-- Profile section at bottom -->
+                <div class="admin-profile">
+                    <div class="profile-info">
+                        <div>
+                        <div class="profile-name">Retrieving</div>
+                        <div class="profile-email loading" id="adminEmail">Loading</div>
+                        </div>
+                    </div>
+                    <a href="login.html" class="logout-btn">Logout</a>
+                </div>
+            </nav>
+
+            <section class="admin-content">
+                <div class="admin-toolbar">
+                    <h2 class="section-title">Add New Site</h2>
+                </div>
+                <form id="addSiteForm" class="space-y-6">
+
+                    <!-- Location + Marker Icon-->
+                    <div class="flex flex-col lg:flex-row gap-6">
+                    
+                        <!-- Location Section -->
+                        <div class="bg-white p-6 rounded-lg shadow flex-1">
+                            <div class="flex items-center justify-between mb-4 relative">
+                                <h3 class="text-lg font-semibold flex items-center gap-2">
+                                    <i class="fas fa-map-marker-alt text-red-600"></i>Location
+                                </h3>
+
+                                <!-- Info icon with hover tooltip -->
+                                <div class="relative group">
+                                    <i class="fas fa-question-circle text-gray-400 hover:text-gray-600 cursor-pointer"></i>
+
+                                    <!-- Tooltip -->
+                                    <div class="absolute right-0 bottom-full mb-2 w-64 p-2 bg-gray-800 text-white text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                                        This section lets you select the site's location. Click on the map to place a pin and set the site's location.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Latitude / Longitude (read-only) -->
+                            <div class="flex gap-4 mb-4">
+                                <div class="w-1/2">
+                                <label class="block font-medium mb-1" for="latitude">Latitude</label>
+                                <input type="text" id="latitude" name="latitude" placeholder="Auto-filled"
+                                    class="w-full border border-gray-300 p-2 rounded bg-gray-100 cursor-not-allowed" readonly required>
+                            </div>
+                            <div class="w-1/2">
+                                <label class="block font-medium mb-1" for="longitude">Longitude</label>
+                                <input type="text" id="longitude" name="longitude" placeholder="Auto-filled"
+                                    class="w-full border border-gray-300 p-2 rounded bg-gray-100 cursor-not-allowed" readonly required>
+                            </div>
+                        </div>
+
+                            <!-- Map Picker -->
+                            <label class="block font-medium mb-1">Select Location on Map</label>
+                            <div id="map" class="w-full h-96 rounded border border-gray-300"></div>
+                        </div>
+
+                        <!-- Marker Icon Upload Section -->
+                        <div class="bg-white p-6 rounded-lg shadow flex-1">
+                            <h3 class="text-lg font-semibold mb-4 flex items-center justify-between">
+                                <span>
+                                    <i class="fas fa-map-pin text-yellow-500 mr-2"></i>
+                                    Upload Marker Icon
+                                </span>
+                                <!-- Tooltip Icon -->
+                                <span class="relative group">
+                                    <i class="fas fa-question-circle text-gray-400 cursor-pointer"></i>
+                                    <span class="absolute right-0 bottom-full mb-2 w-64 bg-gray-800 text-white text-sm p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                                        Choose a custom icon for the site marker. PNG format is recommended for best results. You can preview it below after selecting.
+                                    </span>
+                                </span>
+                            </h3>
+
+                            <div class="mb-4">
+                                <label class="block font-medium mb-1" for="markerIcon">
+                                    Select Marker Icon (PNG recommended)
+                                </label>
+                                <input type="file" id="markerIcon" accept="image/*"
+                                    class="border border-gray-300 p-2 rounded w-full" required>
+                            </div>
+
+                            <div id="markerPreview" class="mt-4 hidden relative w-fit">
+                                <p class="text-sm font-medium mb-2">Preview:</p>
+                                <div class="relative inline-block">
+                                    <img id="markerPreviewImg" src="#" alt="Marker Preview"
+                                        class="w-20 h-20 object-contain rounded border" />
+                                    <button id="clearMarkerBtn" type="button"
+                                        class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full w-7 h-7 text-lg leading-none flex items-center justify-center hover:bg-red-700 shadow-md">
+                                        &times;
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Basic Information -->
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center justify-between">
+                            <span>
+                                <i class="fas fa-align-left text-green-600 mr-2"></i>
+                                Basic Information
+                            </span>
+                            <!-- Tooltip Icon -->
+                            <span class="relative group">
+                                <i class="fas fa-question-circle text-gray-400 cursor-pointer"></i>
+                                <span class="absolute right-0 bottom-full mb-2 w-64 bg-gray-800 text-white text-sm p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                                    Enter the main details about the site here. "Site Name" is required, and "Municipality" is automatically filled from your account. Select relevant categories below.
+                                </span>
+                            </span>
+                        </h3>
+
+                        <div class="mb-4">
+                            <label class="block font-medium mb-1" for="siteName">Site Name</label>
+                            <input type="text" id="siteName" name="site_name"
+                            class="w-full border border-gray-300 p-2 rounded" placeholder="Enter site name..." required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block font-medium mb-1" for="municipality">Municipality</label>
+                            <input type="text" id="municipality" name="municipality"
+                            class="w-full border border-gray-300 p-2 rounded bg-gray-100 cursor-not-allowed" disabled>
+                        </div>
+
+                        <!-- Categories -->
+                        <div class="mb-4">
+                            <label class="block font-medium mb-1">Categories</label>
+                            <div id="categoryList" class="flex flex-wrap gap-2">
+                                <p id="loadingCategories" class="text-gray-500 text-sm">Loading categories...</p>
+                            </div>
+                            <div id="selectedCategories" class="flex flex-wrap gap-2 mt-2"></div>
+                        </div>
+                    </div>
+
+                    <!-- Descriptions -->
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center justify-between">
+                            <span>
+                                <i class="fas fa-file-alt text-green-600 mr-1"></i>
+                                Descriptions
+                            </span>
+                            <!-- Tooltip Icon -->
+                            <span class="relative group">
+                                <i class="fas fa-question-circle text-gray-400 cursor-pointer"></i>
+                                <span class="absolute right-0 bottom-full mb-2 w-64 bg-gray-800 text-white text-sm p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                                    Add descriptive details about the site. Each row can have a label (e.g., "Physical Description") and a corresponding description. Click "+ Add Row" to add more details.
+                                </span>
+                            </span>
+                        </h3>
+
+                        <div id="descriptionsInfoTable" class="space-y-2">
+                            <div class="flex gap-2 items-start">
+                                <input type="text" name="desc_label[]" placeholder="e.g. Physical Description"
+                                    class="w-1/3 border border-gray-300 p-2 rounded" required>
+                                <textarea name="desc_desc[]" placeholder="Enter description"
+                                    class="w-2/3 border border-gray-300 p-2 rounded resize-none auto-expand" rows="1"
+                                    oninput="autoExpand(this)" required></textarea>
+                                <!-- Invisible placeholder to align with delete buttons on new rows -->
+                                <div class="ml-2 w-10"></div>
+                            </div>
+                        </div>
+                        <button type="button" id="addDescriptionRow"
+                            class="mt-3 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">+ Add Row</button>
+                    </div>
+
+                    <!-- Upload Photo -->
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center justify-between">
+                            <span>
+                                <i class="fas fa-camera text-purple-600 mr-2"></i>
+                                Upload Site Photo
+                            </span>
+                            <!-- Tooltip Icon -->
+                            <span class="relative group">
+                                <i class="fas fa-question-circle text-gray-400 cursor-pointer"></i>
+                                <span class="absolute right-0 bottom-full mb-2 w-64 bg-gray-800 text-white text-sm p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                                    Select one or more images to upload for the site. A preview of the images will appear below. Click any preview to view it full-screen.
+                                </span>
+                            </span>
+                        </h3>
+
+                        <div class="mb-4">
+                            <label class="block font-medium mb-1" for="siteImages">Select Images</label>
+                            <input type="file" id="siteImages" accept="image/*" multiple
+                                class="border border-gray-300 p-2 rounded w-full" required>
+                        </div>
+
+                        <div id="imagePreview" class="mt-4 hidden">
+                            <p class="text-sm font-medium mb-2">Preview:</p>
+                            <div id="previewContainer" class="flex flex-wrap gap-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Tour - 360° Images Upload -->
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <i class="fas fa-vr-cardboard text-pink-600"></i>
+                                Virtual Tour (360° Images)
+                            </span>
+
+                            <div class="flex items-center gap-3">
+
+                                <!-- NEW Help Button -->
+                                <button id="openVirtualTourHelp" type="button"
+                                        class="text-blue-600 hover:text-blue-800 text-sm underline">
+                                    How to upload?
+                                </button>
+
+                                <!-- Tooltip (kept your original one) -->
+                                <span class="relative group">
+                                    <i class="fas fa-question-circle text-gray-400 cursor-pointer"></i>
+                                    <span class="absolute right-0 bottom-full mb-2 w-64 bg-gray-800 text-white text-sm p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                                        Upload 360° images to create a virtual tour. After uploading, arrange the sequence according to the correct frame placements. 
+                                        <br><br>Tip: Always put an arrow back to the previous frame.
+                                    </span>
+                                </span>
+
+                            </div>
+                        </h3>
+
+                        <!-- Upload Input -->
+                        <div class="mb-4">
+                            <label class="block font-medium mb-1" for="virtualTourImages">
+                                Upload 360° Images
+                            </label>
+                            <input type="file" id="virtualTourImages" accept="image/*" multiple
+                                class="border border-gray-300 p-2 rounded w-full">
+                        </div>
+
+                        <!-- Thumbnails (reorder) -->
+                        <div id="virtualTourPreview" class="mt-4 hidden">
+                            <p class="text-sm font-medium mb-2">Preview:</p>
+                            <ul id="virtualTourSortable" class="flex flex-wrap gap-4"></ul>
+                        </div>
+
+                        <!-- Hotspot Configuration -->
+                        <div id="hotspotConfig" class="mt-6 hidden">
+                            <h4 class="text-md font-semibold mb-3 flex items-center">
+                                <i class="fas fa-link text-blue-600 mr-2"></i> Configure Hotspots
+                            </h4>
+                            <p class="text-sm text-gray-600 mb-4">
+                                Select a "from" image, choose a "to" image, then click inside the panorama to place a hotspot.
+                            </p>
+
+                            <div class="flex gap-3 mb-4">
+                                <select id="fromImageSelect" class="border rounded p-2 w-1/2"></select>
+                                <select id="toImageSelect" class="border rounded p-2 w-1/2"></select>
+                            </div>
+
+                            <!-- Placement toggle button -->
+                            <div class="my-2">
+                                <button type="button" id="togglePlacementBtn"
+                                        class="px-3 py-1 rounded bg-blue-600 text-white">
+                                    Enable Hotspot Placement
+                                </button>
+                            </div>
+
+                            <!-- Pannellum viewer container (interactive) -->
+                            <div id="panorama" class="w-full h-96 border rounded overflow-hidden bg-black"></div>
+
+                            <!-- Hotspot list -->
+                            <div id="hotspotList" class="space-y-3 mt-4"></div>
+                        </div>
+                    </div>
+
+                    <!-- Virtual Tour Help Modal -->
+                    <div id="virtualTourHelpModal"
+                        class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+
+                        <div class="bg-white w-11/12 max-w-md p-6 rounded-lg shadow-lg relative">
+
+                            <!-- Close Button -->
+                            <button id="closeVirtualTourHelp" type="button"
+                                    class="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-xl">
+                                &times;
+                            </button>
+
+                            <h2 class="text-xl font-bold mb-4 text-gray-800">How to Upload a 360° Virtual Tour</h2>
+
+                            <p class="text-gray-700 mb-3">
+                                Follow these steps to prepare and upload a complete virtual tour:
+                            </p>
+
+                            <ol class="list-decimal list-inside text-gray-700 space-y-2">
+                                <li>Click "Choose Files", then select one or multiple 360° images of the site (JPG format).</li>
+                                <li>Use the dropdown in Configure Hotspots to show the preview and the next scene.</li>
+                                <li>Use the button “Enable Hotspot Placement” to add an arrow to the scene.</li>
+                                <li>Always add an forward/backward arrows to the next and previous scene.</li>
+                                <li>Disable hotspot placement when done.</li>
+                            </ol>
+
+                             <!-- Updated: Download PDF Button -->
+                            <div class="mt-5">
+                                <a href="assets/files/VT-Manual.pdf" download
+                                class="w-full block text-center bg-green-700 text-white py-2 px-4 rounded-lg hover:bg-green-900 transition">
+                                    Download the Virtual Tour Guide (PDF)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Trivia Section -->
+                    <div class="bg-white p-6 rounded-lg shadow">
+                        <h3 class="text-lg font-semibold mb-4 flex items-center justify-between">
+                            <span>
+                                <i class="fas fa-question-circle text-indigo-600 mr-2"></i>
+                                Trivia
+                            </span>
+                            <!-- Tooltip Icon -->
+                            <span class="relative group">
+                                <i class="fas fa-question-circle text-gray-400 cursor-pointer"></i>
+                                <span class="absolute right-0 bottom-full mb-2 w-64 bg-gray-800 text-white text-sm p-2 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none z-10">
+                                    Add fun facts, interesting details, or trivia about this site. Click "+ Add Row" to add multiple trivia entries.
+                                </span>
+                            </span>
+                        </h3>
+
+                        <div id="triviaInfoTable" class="space-y-2">
+                            <div class="flex gap-2 items-start">
+                            <input type="text" name="trivia_question[]" placeholder="Enter trivia title"
+                                class="w-1/3 border border-gray-300 p-2 rounded">
+                            <textarea name="trivia_answer[]" placeholder="Enter trivia description"
+                                class="w-2/3 border border-gray-300 p-2 rounded resize-none auto-expand" rows="1"
+                                oninput="autoExpand(this)"></textarea>
+                                <!-- Invisible placeholder to align with delete buttons on new rows -->
+                                <div class="ml-2 w-10"></div>
+                            </div>
+                        </div>
+                        <button type="button" id="addTriviaRow"
+                            class="mt-3 px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">+ Add Row</button>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div>
+                        <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Submit</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Fullscreen Marker Preview Modal -->
+            <div id="markerFullscreenModal" class="fixed inset-0 bg-black bg-opacity-80 hidden items-center justify-center z-50">
+                <img id="markerFullscreenImg" src="#" alt="Full Marker Preview" class="max-w-[90%] max-h-[90%] rounded-lg shadow-lg border border-gray-300" />
+            </div>
+
+            <!-- Fullscreen Site Image Modal -->
+            <div id="imageFullscreenModal" class="fixed inset-0 bg-black bg-opacity-85 hidden items-center justify-center z-50">
+                <img id="imageFullscreenImg" src="#" alt="Fullscreen Site Image" class="max-w-[90%] max-h-[90%] rounded-lg shadow-lg border border-gray-300 cursor-zoom-out" />
+            </div>
+        </main>
+
+        <!-- Firebase Logic -->
+        <script type="module" src="assets/js/script.js"></script>
+
+        <!-- Google Maps API (Restricted)-->
+        <script async
+            src="https://maps.googleapis.com/maps/api/js?key=AIzaSyANqelbBkmgnv0RiQBjJlcmoGfnYcGdD4A&callback=initMap">
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const openHelpBtn = document.getElementById("openVirtualTourHelp");
+                const helpModal = document.getElementById("virtualTourHelpModal");
+                const closeHelpBtn = document.getElementById("closeVirtualTourHelp");
+
+                if (openHelpBtn && helpModal && closeHelpBtn) {
+
+                    // Open modal
+                    openHelpBtn.addEventListener("click", () => {
+                        helpModal.classList.remove("hidden");
+                    });
+
+                    // Close modal (button)
+                    closeHelpBtn.addEventListener("click", () => {
+                        helpModal.classList.add("hidden");
+                    });
+
+                    // Close modal (click outside)
+                    helpModal.addEventListener("click", (e) => {
+                        if (e.target === helpModal) {
+                            helpModal.classList.add("hidden");
+                        }
+                    });
+                }
+            });
+        </script>
+
+        <script>
+            function initMap() {
+                const defaultLocation = { lat: 14.0858, lng: 121.5260 };
+
+                const map = new google.maps.Map(document.getElementById("map"), {
+                    center: defaultLocation,
+                    zoom: 12,
+                    mapId: "d5ab5536f117e609de7aef24",
+                });
+
+                const latInput = document.getElementById("latitude");
+                const lngInput = document.getElementById("longitude");
+
+                // Initialize empty marker
+                let marker = null;
+
+                // Function to update input fields
+                function updateInputs(latLng) {
+                    latInput.value = latLng.lat().toFixed(6);
+                    lngInput.value = latLng.lng().toFixed(6);
+                }
+
+                // Click on map → place or move marker
+                google.maps.event.addListener(map, "click", function (event) {
+                    if (!marker) {
+                    marker = new google.maps.Marker({
+                        position: event.latLng,
+                        map: map,
+                    });
+                    } else {
+                    marker.setPosition(event.latLng);
+                    }
+                    updateInputs(event.latLng);
+                });
+            }
+        </script>
+
+        <!-- Logic -->
+        <script>
+            function setActive(element) {
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                element.classList.add('active');
+            }
+
+            document.addEventListener("DOMContentLoaded", () => {
+                const currentPage = window.location.pathname.split("/").pop();
+                const storedPage = localStorage.getItem("activeNav");
+
+                if (currentPage === storedPage) {
+                    document.querySelectorAll('.nav-btn').forEach(btn => {
+                        if (btn.onclick && btn.onclick.toString().includes(currentPage)) {
+                            btn.classList.add('active');
+                        }
+                    });
+                }
+
+                // Row mappings for easy adding
+                const addRowMappings = [
+                    {btnId: "addDescriptionRow", containerId: "descriptionsInfoTable", labelName: "desc_label[]", descName: "desc_desc[]"},
+                    {btnId: "addTriviaRow", containerId: "triviaInfoTable", labelName: "trivia_question[]", descName: "trivia_answer[]"}
+                ];
+
+                addRowMappings.forEach(mapping => {
+                    document.getElementById(mapping.btnId).addEventListener("click", () => {
+                        const newRow = createRow(mapping.labelName, mapping.descName);
+                        document.getElementById(mapping.containerId).appendChild(newRow);
+                    });
+                });
+            });
+
+            // Marker icon preview
+            const markerInput = document.getElementById('markerIcon');
+            const markerPreview = document.getElementById('markerPreview');
+            const markerPreviewImg = document.getElementById('markerPreviewImg');
+            const clearMarkerBtn = document.getElementById('clearMarkerBtn');
+
+            // Fullscreen modal elements
+            const markerModal = document.getElementById('markerFullscreenModal');
+            const markerModalImg = document.getElementById('markerFullscreenImg');
+
+            markerInput.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                    reader.onload = (e) => {
+                        markerPreviewImg.src = e.target.result;
+                        markerPreview.classList.remove('hidden');
+                    };
+                reader.readAsDataURL(file);
+            });
+
+            clearMarkerBtn.addEventListener('click', () => {
+                markerInput.value = '';
+                markerPreviewImg.src = '#';
+                markerPreview.classList.add('hidden');
+            });
+
+            // Click to open full-screen
+            markerPreviewImg.addEventListener('click', () => {
+                markerModalImg.src = markerPreviewImg.src;
+                markerModal.classList.remove('hidden');
+                markerModal.classList.add('flex');
+            });
+
+            // Click anywhere to close modal
+            markerModal.addEventListener('click', () => {
+                markerModal.classList.add('hidden');
+                markerModal.classList.remove('flex');
+            });
+
+            // Fill and disable municipality
+            const municipalityField = document.getElementById("municipality");
+            const adminMunicipality = localStorage.getItem("adminMunicipality");
+            if (municipalityField && adminMunicipality) {
+                municipalityField.value = adminMunicipality;
+            }
+
+            // Category button toggle logic
+            const selectedCategories = new Set();
+            const categoryButtons = document.querySelectorAll(".category-btn");
+            const selectedCategoriesContainer = document.getElementById("selectedCategories");
+
+            function renderSelectedCategoryTags() {
+                selectedCategoriesContainer.innerHTML = '';
+                selectedCategories.forEach(value => {
+                    const tag = document.createElement("div");
+                    tag.className = "bg-blue-100 text-blue-700 px-3 py-1 rounded-full flex items-center gap-2 text-sm";
+                    tag.innerHTML = `
+                        <span>${value}</span>
+                        <button type="button" class="text-red-500 hover:text-red-700" data-value="${value}">&times;</button>
+                    `;
+                    selectedCategoriesContainer.appendChild(tag);
+                });
+            }
+
+            categoryButtons.forEach(button => {
+                button.addEventListener("click", () => {
+                    const value = button.getAttribute("data-value");
+                    if (selectedCategories.has(value)) {
+                        selectedCategories.delete(value);
+                        button.classList.remove("selected");
+                    } else {
+                        selectedCategories.add(value);
+                        button.classList.add("selected");
+                    }
+                    renderSelectedCategoryTags();
+                });
+            });
+
+            selectedCategoriesContainer.addEventListener("click", (e) => {
+                if (e.target.tagName === "BUTTON") {
+                    const value = e.target.getAttribute("data-value");
+                    selectedCategories.delete(value);
+                    categoryButtons.forEach(btn => {
+                        if (btn.getAttribute("data-value") === value) {
+                            btn.classList.remove("selected");
+                        }
+                    });
+                    renderSelectedCategoryTags();
+                }
+            });
+
+            // Site Images Preview with delete and fullscreen
+            const siteImagesInput = document.getElementById('siteImages');
+            const previewContainer = document.getElementById('previewContainer');
+            const imagePreviewDiv = document.getElementById('imagePreview');
+
+            const imageModal = document.getElementById('imageFullscreenModal');
+            const imageModalImg = document.getElementById('imageFullscreenImg');
+
+            siteImagesInput.addEventListener('change', (event) => {
+                const files = event.target.files;
+                previewContainer.innerHTML = '';
+
+                if (files.length > 0) {
+                    imagePreviewDiv.classList.remove('hidden');
+                } else {
+                    imagePreviewDiv.classList.add('hidden');
+                }
+
+                Array.from(files).forEach((file, index) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        // Wrapper div for image + delete button
+                        const wrapper = document.createElement('div');
+                        wrapper.className = 'relative w-28 h-28';
+
+                        // Thumbnail image
+                        const img = document.createElement('img');
+                        img.src = e.target.result;
+                        img.alt = "Site Photo Preview";
+                        img.className = 'w-28 h-28 object-cover rounded cursor-pointer border';
+                        wrapper.appendChild(img);
+
+                        // Delete button
+                        const btn = document.createElement('button');
+                        btn.innerHTML = '&times;';
+                        btn.className = 'absolute -top-1 -right-1 bg-red-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-700';
+                        btn.addEventListener('click', () => wrapper.remove());
+                        wrapper.appendChild(btn);
+
+                        // Click to fullscreen
+                        img.addEventListener('click', () => {
+                            imageModalImg.src = e.target.result;
+                            imageModal.classList.add('flex');
+                        });
+
+                        previewContainer.appendChild(wrapper);
+                    };
+                    reader.readAsDataURL(file);
+                });
+            });
+
+            // Close fullscreen modal on click
+            imageModal.addEventListener('click', () => {
+                imageModal.classList.remove('flex');
+            });
+
+            // Auto-expand textarea DESCRIPTIONS
+            function autoExpand(textarea) {
+                textarea.style.height = 'auto';
+                textarea.style.height = (textarea.scrollHeight) + 'px';
+            }
+
+            function createRow(labelName, descName) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "flex gap-2 items-start";
+
+                // Input
+                const input = document.createElement("input");
+                input.type = "text";
+                input.name = labelName;
+                input.placeholder = "Label";
+                input.className = "w-1/3 border border-gray-300 p-2 rounded";
+                input.required = true;
+
+                // Textarea
+                const textarea = document.createElement("textarea");
+                textarea.name = descName;
+                textarea.placeholder = "Enter description";
+                textarea.className = "w-2/3 border border-gray-300 p-2 rounded resize-none auto-expand";
+                textarea.rows = 1;
+                textarea.required = true;
+                textarea.addEventListener("input", function () { autoExpand(this); });
+
+                // Delete button
+                const deleteBtn = document.createElement("button");
+                deleteBtn.type = "button";
+                deleteBtn.innerHTML = `<i class="fas fa-trash-alt"></i>`;
+                deleteBtn.className = "ml-2 px-3 py-1 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center text-sm transition-colors";
+                deleteBtn.title = "Remove row";
+                deleteBtn.addEventListener("click", () => wrapper.remove());
+
+                wrapper.appendChild(input);
+                wrapper.appendChild(textarea);
+                wrapper.appendChild(deleteBtn);
+
+                return wrapper;
+            }
+
+        </script>
+
+        <script type="module" src="assets/js/virtual-tour.js"></script>
+
+    </body>
+
+</html>

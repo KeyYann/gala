@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GALA | Reports & Analytics</title>
+  <link rel="icon" href="assets/img/branding/wordmark.png" type="image/png" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <div class="header-brand">
+      <img src="./assets/img/branding/wordmark.png" alt="G ALA Logo" width="70" height="50" />
+      <h1 class="dashboard-title">Administrator Dashboard</h1>
+    </div>
+  </header>
+
+  <main class="admin-main reports-page">
+    <nav class="admin-sidebar">
+      <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'index.html'); window.location.href='index.html';">
+        <i class="fas fa-map-marker-alt"></i><span>Manage Sites</span>
+      </button>
+      <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'addsite.html'); window.location.href='addsite.html';">
+        <i class="fas fa-plus"></i><span>Add New Site</span>
+      </button>
+      <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'reports-analytics.html'); window.location.href='reports-analytics.html';">
+        <i class="fas fa-chart-bar"></i><span>Reports & Analytics</span>
+      </button>
+      <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'edit-profile.html'); window.location.href='edit-profile.html';">
+        <i class="fas fa-user-cog"></i><span>Edit Profile</span>
+      </button>
+
+      <!-- Profile section at bottom -->
+      <div class="admin-profile">
+        <div class="profile-info">
+            <div>
+              <div class="profile-name">Retrieving</div>
+              <div class="profile-email loading" id="adminEmail">Loading</div>
+            </div>
+        </div>
+        <a href="login.html" class="logout-btn">Logout</a>
+      </div>
+    </nav>
+
+    <section class="reports-wrapper">
+      <div class="reports-header">
+        <h2 class="reports-title">Reports & Analytics</h2>
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="reports-last-updated">Last updated: <span id="lastUpdated">Loading...</span></div>
+          <select id="timeFilter" class="border border-gray-300 rounded-md px-3 py-1 text-sm">
+            <option value="all">All time</option>
+            <option value="month">This month</option>
+            <option value="week">This week</option>
+            <option value="today">Today</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="reports-summary">
+        <div class="reports-card">
+          <div class="reports-card-header">
+            <p>Municipality</p>
+            <i class="fas fa-city"></i>
+          </div>
+          <div class="reports-card-body">
+            <p id="municipalityName">Loading...</p>
+            <p>Assigned region</p>
+          </div>
+        </div>
+
+        <div class="reports-card">
+          <div class="reports-card-header">
+            <p>Total Sites</p>
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <div class="reports-card-body">
+            <p id="totalSites">0</p>
+            <p id="activeSitesSummary">0 active sites</p>
+          </div>
+        </div>
+
+        <div class="reports-card">
+          <div class="reports-card-header">
+            <p>Total Bookmarks</p>
+            <i class="fas fa-bookmark"></i>
+          </div>
+          <div class="reports-card-body">
+            <p id="totalBookmarks">0</p>
+            <p>Across all sites</p>
+          </div>
+        </div>
+
+        <div class="reports-card">
+          <div class="reports-card-header">
+            <p>Total Views</p>
+            <i class="fas fa-eye"></i>
+          </div>
+          <div class="reports-card-body">
+            <p id="totalViews">0</p>
+            <p>Site page views</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts or Graphs section -->
+      <div class="reports-charts">
+        <div class="reports-chart-card">
+          <h3 class="reports-chart-title">Top Performing Sites</h3>
+          <p id="topSitesTimeframe" class="text-sm text-gray-500 mb-2"></p>
+          <ul id="topSitesList" class="reports-chart-list">
+            <li>Loading...</li>
+          </ul>
+        </div>
+        <div class="reports-chart-card">
+          <h3 class="reports-chart-title">Site Status Distribution</h3>
+          <div id="statusDistributionChart" class="reports-chart-content"></div>
+        </div>
+      </div>
+
+      <!-- Logs Section (Collapsible) -->
+      <div class="reports-charts mt-6">
+        <div class="reports-chart-card">
+          <div class="flex justify-between items-center mb-3">
+            <h3 class="reports-chart-title">Admin Logs</h3>
+            <button id="toggleLogsBtn" class="text-sm text-[#2f6e3f] font-semibold hover:underline">
+              Show Logs ▼
+            </button>
+          </div>
+          <ul id="logsList" class="reports-chart-list max-h-80 overflow-y-auto hidden">
+            <li class="text-gray-500 italic">Logs are hidden</li>
+          </ul>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Firebase -->
+  <script type="module" src="assets/js/script.js"></script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, collection, getDocs, query, where, orderBy, serverTimestamp } 
+      from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAMGd3tFMcVt1WujbbO4J22U08EPPWGAB8",
+      authDomain: "gala-4d341.firebaseapp.com",
+      projectId: "gala-4d341",
+      storageBucket: "gala-4d341.firebasestorage.app",
+      messagingSenderId: "571341006543",
+      appId: "1:571341006543:web:d2a4bf0ee0070a39b1b9ba",
+      measurementId: "G-7GGBY7C35S"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let __CURRENT_ADMIN_USER = null;
+
+    async function getTotalViewsForSite(siteId, startDate = null) {
+      const viewsSnap = await getDocs(collection(db, "sites", siteId, "views"));
+      if (!startDate) return viewsSnap.size;
+      return viewsSnap.docs.filter(v => {
+        const t = v.data().timestamp?.toDate ? v.data().timestamp.toDate() : new Date(0);
+        return t >= startDate;
+      }).length;
+    }
+
+    async function loadAnalyticsData(user, filter = "all") {
+      try {
+        const adminDoc = await getDoc(doc(db, "admins", user.uid));
+        if (!adminDoc.exists()) return;
+
+        const municipality = adminDoc.data().municipality;
+        const siteSnap = await getDocs(collection(db, "sites"));
+
+        // compute startDate based on filter
+        let startDate = null;
+        const now = new Date();
+        if (filter === "today") {
+          startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        } else if (filter === "week") {
+          const d = new Date();
+          d.setDate(now.getDate() - 7);
+          startDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        } else if (filter === "month") {
+          startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+        }
+
+        let totalViews = 0;
+        let totalBookmarks = 0;
+        let totalRating = 0;
+        let ratedCount = 0;
+        let activeCount = 0;
+        let inactiveCount = 0;
+        let pendingCount = 0;
+        const filteredSites = [];
+
+        for (const docSnap of siteSnap.docs) {
+          const data = docSnap.data();
+          if ((data.municipality || "").toLowerCase() !== (municipality || "").toLowerCase()) continue;
+
+          const siteId = docSnap.id;
+          // pass startDate to count views in range
+          const viewsCount = await getTotalViewsForSite(siteId, startDate);
+
+          // If you want sites created outside the range to be excluded when filter is applied,
+          // and they also have no views in the range, skip them:
+          if (startDate) {
+            const createdAt = data.created_at?.toDate ? data.created_at.toDate() : (data.created_at ? new Date(data.created_at) : null);
+            if (createdAt && createdAt < startDate && viewsCount === 0) {
+              continue;
+            }
+          }
+
+          const bookmarksCount = data.bookmark_count || 0;
+          const rating = data.rating || 0;
+          const status = (data.status || "Inactive").toLowerCase();
+
+          filteredSites.push({ id: siteId, ...data, views: viewsCount, bookmarks: bookmarksCount, rating, status });
+
+          totalViews += viewsCount;
+          // For bookmarks we keep the total bookmark_count (could be refined to created_at-based bookmarks if you store per-bookmark timestamps)
+          totalBookmarks += bookmarksCount;
+          if (rating > 0) { totalRating += rating; ratedCount++; }
+
+          if (status === "active") activeCount++;
+          else if (status === "inactive") inactiveCount++;
+          else if (status === "pending") pendingCount++;
+        }
+
+        document.getElementById("totalSites").textContent = filteredSites.length;
+        document.getElementById("activeSitesSummary").textContent = `${activeCount} active sites`;
+        document.getElementById("totalBookmarks").textContent = totalBookmarks;
+        document.getElementById("totalViews").textContent = totalViews;
+        document.getElementById("municipalityName").textContent = municipality || "Not assigned";
+        document.getElementById("lastUpdated").textContent = new Date().toLocaleString();
+
+        const topSitesList = document.getElementById("topSitesList");
+        const topSites = filteredSites
+          .filter(site => site.site_name && site.status !== "pending")
+          .sort((a, b) => b.views - a.views)
+          .slice(0, 5);
+
+        topSitesList.innerHTML = topSites.length === 0 ? `<li class="text-gray-500 italic">No data available.</li>` : "";
+
+        topSites.forEach((site, index) => {
+          const li = document.createElement("li");
+          li.className = "flex justify-between items-center border-b last:border-0 pb-3";
+          li.innerHTML = `
+            <div class="flex items-start gap-4">
+              <div class="text-yellow-600 font-bold text-sm w-6 h-6 flex items-center justify-center border border-yellow-200 rounded-full bg-yellow-50">${index + 1}</div>
+              <div>
+                <p class="font-semibold text-base text-black">${site.site_name}</p>
+                <p class="text-sm text-gray-500">${site.bookmarks} bookmarks</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-sm text-gray-800">
+                ${site.views} ${site.views === 1 ? "view" : "views"}
+              </p>
+              <p class="text-sm flex items-center justify-end gap-1 text-yellow-600 font-semibold"></p>
+            </div>
+          `;
+          topSitesList.appendChild(li);
+        });
+
+        const statusChart = document.getElementById("statusDistributionChart");
+        const total = activeCount + inactiveCount + pendingCount;
+
+        function createBar(label, count, colorClass) {
+          const percentage = total > 0 ? (count / total) * 100 : 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between items-center text-sm font-medium">
+                <span>${label}</span>
+                <span>${count} / ${total}</span>
+              </div>
+              <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div class="${colorClass} h-full" style="width: ${percentage}%;"></div>
+              </div>
+            </div>
+          `;
+        }
+
+        statusChart.innerHTML = `
+          ${createBar("Active", activeCount, "bg-green-600")}
+          ${createBar("Inactive", inactiveCount, "bg-red-500")}
+          ${createBar("Pending", pendingCount, "bg-yellow-500")}
+        `;
+
+        await loadLogsForMunicipality(municipality);
+      } catch (err) {
+        console.error("Failed to load analytics:", err);
+      }
+    }
+
+    async function loadLogsForMunicipality(municipality) {
+      const logsList = document.getElementById("logsList");
+      logsList.innerHTML = "<li class='text-gray-500 italic'>Loading logs...</li>";
+
+      try {
+        // Query logs by municipality only (no orderBy)
+        const logsQ = query(
+          collection(db, "logs"),
+          where("municipality", "==", municipality)
+        );
+
+        const logsSnap = await getDocs(logsQ);
+
+        logsList.innerHTML = "";
+        if (logsSnap.empty) {
+          logsList.innerHTML = "<li class='text-gray-500 italic'>No logs available.</li>";
+          return;
+        }
+
+        // Convert to array and sort manually by timestamp
+        let logsArray = logsSnap.docs.map(docSnap => ({
+          id: docSnap.id,
+          ...docSnap.data(),
+        }));
+
+        logsArray.sort((a, b) => {
+          const t1 = a.timestamp?.toDate ? a.timestamp.toDate() : new Date(0);
+          const t2 = b.timestamp?.toDate ? b.timestamp.toDate() : new Date(0);
+          return t2 - t1; // newest first
+        });
+
+        // Render logs
+        logsArray.forEach(log => {
+          const li = document.createElement("li");
+          li.className = "border-b last:border-0 py-2";
+          li.innerHTML = `
+            <div class="flex justify-between">
+              <div>
+                <p class="font-medium">${(log.action || "").replace(/_/g, " ")}</p>
+                <p class="text-sm text-gray-600">
+                  Site: ${log.site_name || log.details?.site_name || "N/A"}<br>
+                  Admin: ${log.admin_email || log.admin_id || "N/A"}
+                </p>
+              </div>
+              <div class="text-sm text-gray-500">
+                ${log.timestamp && typeof log.timestamp.toDate === "function"
+                  ? log.timestamp.toDate().toLocaleString()
+                  : (log.timestamp ? new Date(log.timestamp).toLocaleString() : "N/A")}
+              </div>
+            </div>
+          `;
+          logsList.appendChild(li);
+        });
+
+      } catch (err) {
+        console.error("Failed to load logs:", err);
+        logsList.innerHTML = "<li class='text-red-500'>Error loading logs</li>";
+      }
+    }
+
+    // Toggle Logs visibility
+    document.getElementById("toggleLogsBtn").addEventListener("click", () => {
+      const logsList = document.getElementById("logsList");
+      const btn = document.getElementById("toggleLogsBtn");
+
+      if (logsList.classList.contains("hidden")) {
+        logsList.classList.remove("hidden");
+        btn.textContent = "Hide Logs ▲";
+        // Load logs only when shown (optional optimization)
+        const municipalityName = document.getElementById("municipalityName").textContent;
+        loadLogsForMunicipality(municipalityName);
+      } else {
+        logsList.classList.add("hidden");
+        btn.textContent = "Show Logs ▼";
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (!user) window.location.href = "login.html";
+      else loadAnalyticsData(user);
+    });
+
+    function getTimeframeLabel(filter) {
+      const now = new Date();
+      const options = { month: "long", day: "numeric" };
+
+      if (filter === "today") {
+        return now.toLocaleDateString(undefined, options); // e.g., "November 23"
+      } else if (filter === "week") {
+        const start = new Date();
+        start.setDate(now.getDate() - 6); // last 7 days including today
+        return `${start.toLocaleDateString(undefined, options)} - ${now.toLocaleDateString(undefined, options)}`;
+      } else if (filter === "month") {
+        return now.toLocaleString("default", { month: "long" }); // e.g., "November"
+      } else {
+        return "All time";
+      }
+    }
+
+    document.getElementById("timeFilter").addEventListener("change", async (e) => {
+      const selectedFilter = e.target.value;
+
+      const timeframeLabel = document.getElementById("topSitesTimeframe");
+      timeframeLabel.textContent = getTimeframeLabel(selectedFilter);
+
+      const user = auth.currentUser;
+      if (!user) return;
+      
+      // Get admin data to identify municipality
+      const adminDoc = await getDoc(doc(db, "admins", user.uid));
+      if (!adminDoc.exists()) return;
+      const municipality = adminDoc.data().municipality;
+
+      // Get all sites
+      const siteSnap = await getDocs(collection(db, "sites"));
+
+      // Determine start date based on filter
+      let startDate = null;
+      const now = new Date();
+      if (selectedFilter === "today") {
+        startDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      } else if (selectedFilter === "week") {
+        const d = new Date();
+        d.setDate(now.getDate() - 7);
+        startDate = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      } else if (selectedFilter === "month") {
+        startDate = new Date(now.getFullYear(), now.getMonth(), 1);
+      }
+
+      const filteredSites = [];
+
+      // Only compute top performing sites
+      for (const docSnap of siteSnap.docs) {
+        const data = docSnap.data();
+        if ((data.municipality || "").toLowerCase() !== (municipality || "").toLowerCase()) continue;
+
+        const siteId = docSnap.id;
+        const viewsSnap = await getDocs(collection(db, "sites", siteId, "views"));
+        const viewsCount = !startDate
+          ? viewsSnap.size
+          : viewsSnap.docs.filter(v => {
+              const viewData = v.data();
+              let t;
+              if (viewData.timestamp?.toDate) {
+                t = viewData.timestamp.toDate();
+              } else if (typeof viewData.last_viewed === "number") {
+                t = new Date(viewData.last_viewed);
+              } else {
+                t = new Date(0);
+              }
+              return t >= startDate;
+            }).length;
+
+        const bookmarksCount = data.bookmark_count || 0;
+
+        filteredSites.push({
+          id: siteId,
+          site_name: data.site_name,
+          views: viewsCount,
+          bookmarks: bookmarksCount,
+          status: data.status || "inactive",
+        });
+      }
+
+      const topSitesList = document.getElementById("topSitesList");
+      const topSites = filteredSites
+        .filter(site => site.site_name && site.status !== "pending")
+        .sort((a, b) => b.views - a.views)
+        .slice(0, 5);
+
+      topSitesList.innerHTML = topSites.length === 0
+        ? `<li class="text-gray-500 italic">No data available.</li>`
+        : "";
+
+      topSites.forEach((site, index) => {
+        const li = document.createElement("li");
+        li.className = "flex justify-between items-center border-b last:border-0 pb-3";
+        li.innerHTML = `
+          <div class="flex items-start gap-4">
+            <div class="text-yellow-600 font-bold text-sm w-6 h-6 flex items-center justify-center border border-yellow-200 rounded-full bg-yellow-50">${index + 1}</div>
+            <div>
+              <p class="font-semibold text-base text-black">${site.site_name}</p>
+              <p class="text-sm text-gray-500">${site.bookmarks} bookmarks</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-gray-800">${site.views} ${site.views === 1 ? "view" : "views"}</p>
+          </div>
+        `;
+        topSitesList.appendChild(li);
+      });
+    });
+  </script>
+
+  <script>
+    function setActive(element) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-[#2f6e3f]', 'text-white');
+        btn.classList.add('text-black');
+      });
+      element.classList.remove('text-black');
+      element.classList.add('bg-[#2f6e3f]', 'text-white');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPage = window.location.pathname.split("/").pop();
+      const storedPage = localStorage.getItem("activeNav");
+
+      if (currentPage === storedPage) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          if (btn.onclick && btn.onclick.toString().includes(currentPage)) {
+            btn.classList.remove('text-black');
+            btn.classList.add('bg-[#2f6e3f]', 'text-white');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

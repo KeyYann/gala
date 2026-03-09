@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GALA - Edit Admin Account</title>
+    <link rel="icon" href="assets/img/branding/wordmark-1.png" type="image/png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/super-admin/assets/css/style.css" />
+  </head>
+
+  <body>
+    <div class="edit-admin-page">
+      <a href="/super-admin/index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> Back
+      </a>
+
+      <div class="admin-form-wrapper">
+        <h2 class="admin-form-title">Edit Admin Account</h2>
+        <form id="editAdminForm">
+          <input type="hidden" id="adminUid" />
+
+          <div class="admin-form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" disabled />
+          </div>
+
+          <div class="admin-form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" required />
+          </div>
+
+          <div class="admin-form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" required />
+          </div>
+
+          <div class="admin-form-group">
+            <label for="middleInitial">Middle Initial</label>
+            <input type="text" id="middleInitial" maxlength="1" />
+          </div>
+
+          <div class="admin-form-group">
+            <label for="municipality">Assigned Municipality</label>
+            <select id="municipality" required>
+              <option value="">Select Municipality</option>
+              <!-- Dynamically populated from Firestore -->
+            </select>
+          </div>
+
+          <button type="submit" class="admin-form-button">Save Changes</button>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/super-admin/assets/js/script.js"></script>
+  </body>
+</html>

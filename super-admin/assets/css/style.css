@@ -1,0 +1,966 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9fafb;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* ============================
+   SUPER ADMIN LOGIN STYLES
+============================ */
+
+.superadmin-login-body, html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  position: relative;
+}
+
+#map {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Floating login card */
+.superadmin-login-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 1rem;
+  padding: 2rem;
+  max-width: 28rem;
+  width: 100%;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  color: #111827;
+  pointer-events: auto;
+}
+
+/* Header inside card */
+.superadmin-login-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.superadmin-login-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-top: 0.5rem;
+  text-align: center;
+  letter-spacing: -0.5px;
+}
+
+/* Form */
+.superadmin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+}
+
+.superadmin-login-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+  color: #1f2937;
+}
+
+.superadmin-login-input {
+  width: 100%;
+  padding: 0.55rem 1rem;
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  color: #111827;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.superadmin-login-input::placeholder {
+  color: #6b7280;
+}
+
+.superadmin-login-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px #2563eb30;
+}
+
+/* Login button */
+.superadmin-login-button-wrapper {
+  padding-top: 1rem;
+}
+
+.superadmin-login-button {
+  width: 100%;
+  padding: 0.75rem 0;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.superadmin-login-button:hover {
+  background-color: #1e40af;
+  transform: translateY(-1px);
+}
+
+/* Footer text */
+.superadmin-login-footer {
+  text-align: center;
+  padding-top: 1rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.superadmin-login-link {
+  color: #2563eb;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.superadmin-login-link:hover {
+  text-decoration: underline;
+}
+
+/* Minimize/restore floating login button */
+#showLoginCard {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.75rem 1.8rem;
+  border-radius: 1.5rem;
+  font-weight: 300;
+  font-size: 1.125rem;
+  color: #2563eb;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+}
+
+#showLoginCard:hover {
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(1.2);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+}
+
+@keyframes minimize {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+}
+
+@keyframes restore {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.superadmin-login-card.minimizing {
+  animation: minimize 1s ease-out forwards;
+}
+
+.superadmin-login-card.restoring {
+  animation: restore 1s ease-out forwards;
+}
+
+/* Floating login button animations */
+@keyframes loginButtonShow {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes loginButtonHide {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.5); }
+}
+
+#showLoginCard.showing {
+  animation: loginButtonShow 1s ease-out forwards;
+}
+
+#showLoginCard.hiding {
+  animation: loginButtonHide 0.8s ease-out forwards;
+}
+
+/* Ease-in on page load — keep the card centered */
+@keyframes cardEaseIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.card-ease-in {
+  animation: cardEaseIn 450ms cubic-bezier(.2,.9,.2,1);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* ===============================
+    SUPER ADMIN DASHBOARD STYLES
+=============================== */
+
+.superadmin-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background-color: #ffffff;
+  color: #2563eb;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid #e5e7eb;
+  height: 70px;
+  z-index: 1000;
+}
+
+.superadmin-header img {
+  height: 40px;
+}
+
+.superadmin-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.superadmin-body {
+  background-color: #f9fafb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.superadmin-main {
+  display: flex;
+  height: calc(100vh - 70px);
+  margin-top: 70px;
+  overflow: hidden;
+}
+
+.superadmin-sidebar {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 250px;
+  height: calc(100vh - 70px);
+  background-color: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  overflow: hidden;
+  z-index: 900;
+}
+
+.nav-btn {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #374151;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background-color: #f0f4ff;
+  color: #2563eb;
+}
+
+.superadmin-profile {
+  padding-top: 2rem;
+}
+
+.profile-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-email {
+  color: #6b7280;
+  font-size: 0.875rem;
+}
+
+.logout-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  background-color: #2563eb;
+  color: white;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  border-radius: 0.375rem;
+  margin-top: 0.75rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #1e40af;
+}
+
+.superadmin-content {
+  margin-left: 250px;
+  flex: 1;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2rem;
+  background-color: #f9fafb;
+}
+
+.superadmin-content h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1.25rem;
+  color: #2563eb;
+  letter-spacing: 0.5px;
+}
+
+.placeholder-box {
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 1rem;
+  color: #4b5563;
+}
+
+@keyframes dots {
+  0% { content: "."; }
+  33% { content: ".."; }
+  66% { content: "..."; }
+}
+
+#superAdminEmail.loading::after {
+  content: "";
+  display: inline-block;
+  animation: dots 1.5s infinite steps(3);
+}
+
+@media (max-width: 1024px) {
+  .superadmin-sidebar {
+    width: 220px;
+  }
+
+  .superadmin-content {
+    margin-left: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .superadmin-sidebar {
+    display: none;
+  }
+
+  .superadmin-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+}
+
+/* ===============================
+   ADD ADMIN PAGE STYLES
+=============================== */
+.add-admin-page {
+  font-family: 'Poppins', sans-serif;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+  position: relative;
+  overflow-y: auto;
+}
+
+.back-button {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #2563eb;
+  font-size: 1rem;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+}
+
+/* Form Box */
+.admin-form-wrapper {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.admin-form-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.admin-form-group {
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.admin-form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.admin-form-group input,
+.admin-form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.admin-form-button {
+  background: #2563eb;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.admin-form-button:hover {
+  background: #1e4fd1;
+}
+
+.eye-toggle-btn {
+  position: absolute;
+  right: 1rem;
+  top: 2.85rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.eye-icon {
+  width: 20px;
+  height: 20px;
+  stroke: #555;
+}
+
+.eye-icon.hidden {
+  display: none;
+}
+
+/* ===============================
+   EDIT ADMIN PAGE STYLES
+=============================== */
+
+.edit-admin-page {
+  font-family: 'Poppins', sans-serif;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+  position: relative;
+}
+
+/* Back Button */
+.edit-admin-page .back-button {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #2563eb;
+  font-size: 1rem;
+}
+
+.edit-admin-page .back-button:hover {
+  text-decoration: underline;
+}
+
+/* Reuse the same form box styling */
+.edit-admin-page .admin-form-wrapper {
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 600px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.edit-admin-page .admin-form-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.edit-admin-page .admin-form-group {
+  margin-bottom: 1rem;
+}
+
+.edit-admin-page .admin-form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.edit-admin-page .admin-form-group input,
+.edit-admin-page .admin-form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.edit-admin-page .admin-form-button {
+  background: #2563eb;
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.edit-admin-page .admin-form-button:hover {
+  background: #1e4fd1;
+}
+
+/* ================================
+   SITE DETAILS PAGE STYLING
+================================ */
+
+.site-details-body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f9fafb;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+}
+
+.back-button {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #2563eb;
+  font-size: 1rem;
+}
+
+.back-button:hover {
+  text-decoration: underline;
+}
+
+.site-details-content {
+  padding: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 1.25rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.site-details-content h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  color: #2563eb;
+  margin-bottom: 2rem;
+}
+
+.site-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.site-meta-item {
+  background: #f1f5f9;
+  padding: 1rem;
+  border-radius: 0.75rem;
+}
+
+.site-meta-item strong {
+  color: #0f172a;
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.section-card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-card h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 0.75rem;
+}
+
+.section-card ul {
+  padding-left: 1rem;
+  list-style: disc;
+  color: #334155;
+  font-size: 0.95rem;
+}
+
+.section-card li {
+  margin-bottom: 0.5rem;
+}
+
+#markerIconImg {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.5rem;
+  background-color: #ffffff;
+  padding: 0.5rem;
+}
+
+/* Fix for general image containers */
+#photos img,
+#virtualTour img {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #e5e7eb;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+/* Adjust height for regular photos */
+#photos img {
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+}
+
+/* Virtual tour: use fixed ratio preview */
+#virtualTour img {
+  height: 160px;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+/* Hover effect for preview enhancement */
+#photos img:hover,
+#virtualTour img:hover {
+  transform: scale(1.02);
+}
+
+/* ========================================
+   APPROVED SITES LIST PAGE (sites.html)
+========================================= */
+.site-info-banner {
+  display: flex;
+  align-items: center;
+  background-color: #e0f2fe;
+  border: 1px solid #bae6fd;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.95rem;
+  color: #0369a1;
+  margin-top: 0.5rem;
+  position: relative;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.site-info-banner.fade-out {
+  opacity: 0;
+}
+
+.close-banner-btn {
+  background: none;
+  border: none;
+  color: #0369a1;
+  font-size: 1rem;
+  cursor: pointer;
+  padding-left: 0.75rem;
+  transition: color 0.2s ease;
+}
+
+.close-banner-btn:hover {
+  color: #0c4a6e;
+}
+
+.site-table-wrapper {
+  background: #fff;
+  border-radius: 0.75rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+  overflow-x: auto;
+}
+
+.site-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.site-table thead {
+  background: #f9fafb;
+}
+
+.site-table th,
+.site-table td {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.site-table th {
+  font-weight: 600;
+  color: #374151;
+}
+
+.site-table td {
+  color: #374151;
+}
+
+.site-table tbody tr:hover {
+  background: #f3f4f6;
+}
+
+.site-status {
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.85rem;
+}
+
+.site-status.active {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.site-status.inactive {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.site-status.pending {
+  background-color: #fef9c3;
+  color: #92400e;
+}
+
+.site-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.site-actions button,
+.site-actions a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.site-actions .view-btn {
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  background: #fff;
+}
+
+.site-actions .view-btn:hover {
+  background: #eff6ff;
+}
+
+.site-actions .activate-btn {
+  background: #16a34a;
+  color: #fff;
+}
+
+.site-actions .activate-btn:hover {
+  background: #15803d;
+}
+
+.site-actions .deactivate-btn {
+  background: #dc2626;
+  color: #fff;
+}
+
+.site-actions .deactivate-btn:hover {
+  background: #b91c1c;
+}
+
+.site-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1.5rem;
+}
+
+.site-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  width: 100%;
+  padding: 1.5rem;
+  margin: 0;
+  background-color: #ffffff;
+  border-radius: 1rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s ease;
+}
+
+.site-card:hover {
+  transform: translateY(-2px);
+}
+
+.site-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #2563eb;
+  margin-bottom: 0.75rem;
+  flex: 1 1 100%;
+}
+
+.site-card p {
+  font-size: 0.95rem;
+  margin: 0.25rem 0;
+  color: #374151;
+  flex: 1 1 100%;
+}
+
+.site-card .site-status {
+  font-weight: 600;
+}
+
+.site-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.site-card a,
+.site-card button {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.site-card a {
+  color: #2563eb;
+  border: 1px solid #2563eb;
+  background-color: transparent;
+}
+
+.site-card a:hover {
+  background-color: #eff6ff;
+}
+
+.site-card button.activate {
+  background-color: #16a34a;
+  color: white;
+  border: none;
+}
+
+.site-card button.deactivate {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+}
+
+.site-card button.activate:hover {
+  background-color: #15803d;
+}
+
+.site-card button.deactivate:hover {
+  background-color: #b91c1c;
+}

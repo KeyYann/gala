@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GALA | Site Details</title>
+    <link rel="icon" href="assets/img/branding/wordmark-1.png" type="image/png" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/super-admin/assets/css/style.css" />
+
+    <!-- Include Pannellum -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+    <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  </head>
+  <body class="site-details-body">
+    <a href="javascript:history.back()" class="back-button">
+      <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+
+    <main class="site-details-content">
+      <h2 id="siteName">Loading...</h2>
+
+      <!-- Site Metadata -->
+      <div class="site-meta-grid">
+        <div class="site-meta-item">
+          <strong>Municipality</strong>
+          <span id="municipality">—</span>
+        </div>
+        <div class="site-meta-item">
+          <strong>Status</strong>
+          <span id="status">—</span>
+        </div>
+        <div class="site-meta-item">
+          <strong>Coordinates</strong>
+          <span id="coordinates">—</span>
+        </div>
+        <div class="site-meta-item">
+          <strong>Categories</strong>
+          <span id="categories">—</span>
+        </div>
+      </div>
+
+      <!-- Descriptions -->
+      <div class="section-card">
+        <h3>Descriptions</h3>
+        <ul id="descriptions"></ul>
+      </div>
+
+      <!-- Marker Icon -->
+      <div class="section-card">
+        <h3>Marker Icon</h3>
+        <img id="markerIconImg" alt="Marker Icon" />
+      </div>
+
+      <!-- Photos Section -->
+      <div class="section-card">
+          <h3>Photos</h3>
+          <div id="photos" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-2"></div>
+      </div>
+
+      <!-- Virtual Tour Section -->
+      <div class="section-card">
+        <h3>Virtual Tour</h3>
+        <div id="pano" style="width: 100%; height: 500px; border-radius: 10px;"></div>
+      </div>
+
+      <!-- Trivia -->
+      <div class="section-card">
+        <h3>Trivia</h3>
+        <ul id="triviaList"></ul>
+      </div>
+    </main>
+
+    <!-- Firebase logic -->
+    <script type="module" src="/super-admin/assets/js/script.js"></script>
+  </body>
+</html>

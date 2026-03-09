@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GALA - Admin Registration</title>
+  <link rel="icon" href="assets/img/branding/wordmark.png" type="image/png" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+  <!-- Map Background -->
+  <div id="map"></div>
+
+  <!-- Registration Card -->
+  <div class="admin-register-card restoring">
+    <h2 class="admin-register-title">Admin Registration</h2>
+    <form id="adminRegisterForm" class="admin-register-form">
+      <div>
+        <label for="email" class="admin-register-label">Email</label>
+        <input type="email" id="email" class="admin-register-input" required>
+      </div>
+      <div>
+        <label for="lastName" class="admin-register-label">Last Name</label>
+        <input type="text" id="lastName" class="admin-register-input" required>
+      </div>
+      <div>
+        <label for="firstName" class="admin-register-label">First Name</label>
+        <input type="text" id="firstName" class="admin-register-input" required>
+      </div>
+      <div>
+        <label for="middleInitial" class="admin-register-label">Middle Initial (optional)</label>
+        <input type="text" id="middleInitial" class="admin-register-input">
+      </div>
+      <div>
+        <label for="role" class="admin-register-label">Municipality</label>
+          <select id="role" class="admin-register-select" required>
+            <option value="" disabled selected>Select Municipality</option>
+          </select>
+      </div>
+      <div class="relative">
+        <label for="password" class="admin-register-label">Password</label>
+        <input type="password" id="password" class="admin-register-input" required>
+        <button type="button" id="togglePassword" class="absolute right-3 top-9">
+          <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 hidden text-gray-500 hover:text-gray-700" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-gray-500 hover:text-gray-700" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.956 9.956 0 012.003-3.368M6.414 6.414A9.953 9.953 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.958 9.958 0 01-4.457 5.594M3 3l18 18" />
+          </svg>
+        </button>
+      </div>
+      <div class="relative">
+        <label for="confirmPassword" class="admin-register-label">Confirm Password</label>
+        <input type="password" id="confirmPassword" class="admin-register-input" required>
+        <button type="button" id="toggleConfirmPassword" class="absolute right-3 top-9">
+          <svg id="confirmEyeOpen" xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 hidden text-gray-500 hover:text-gray-700" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <svg id="confirmEyeClosed" xmlns="http://www.w3.org/2000/svg"
+            class="h-5 w-5 text-gray-500 hover:text-gray-700" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.956 9.956 0 012.003-3.368M6.414 6.414A9.953 9.953 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.958 9.958 0 01-4.457 5.594M3 3l18 18" />
+          </svg>
+        </button>
+      </div>
+      <button type="submit" class="admin-register-button">Sign Up</button>
+    </form>
+    <p class="admin-register-footer">Already have an account?
+      <a href="login.html" class="page-transition">Login</a>
+    </p>
+  </div>
+
+  <!-- Firebase Logic -->
+  <script type="module" src="assets/js/script.js"></script>
+
+  <!-- Transition Script -->
+  <script>
+    document.querySelectorAll(".page-transition").forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const card = document.querySelector(".admin-register-card");
+        card.classList.remove("restoring");
+        card.classList.add("minimizing");
+        card.addEventListener("animationend", () => {
+          window.location.href = link.href + "?restore=true";
+        }, { once: true });
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.location.search.includes("restore=true")) {
+        const card = document.querySelector(".admin-register-card");
+        card.classList.remove("hidden");
+        card.classList.add("restoring");
+      }
+    });
+  </script>
+
+  <!-- Eye Toggle Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Password field toggle
+      const togglePassword = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("password");
+      const eyeOpen = document.getElementById("eyeOpen");
+      const eyeClosed = document.getElementById("eyeClosed");
+
+      togglePassword.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        eyeOpen.classList.toggle("hidden", !isHidden);
+        eyeClosed.classList.toggle("hidden", isHidden);
+      });
+
+      // Confirm Password field toggle
+      const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+      const confirmPasswordInput = document.getElementById("confirmPassword");
+      const confirmEyeOpen = document.getElementById("confirmEyeOpen");
+      const confirmEyeClosed = document.getElementById("confirmEyeClosed");
+
+      toggleConfirmPassword.addEventListener("click", () => {
+        const isHidden = confirmPasswordInput.type === "password";
+        confirmPasswordInput.type = isHidden ? "text" : "password";
+        confirmEyeOpen.classList.toggle("hidden", !isHidden);
+        confirmEyeClosed.classList.toggle("hidden", isHidden);
+      });
+    });
+  </script>
+
+  <!-- Minimize/Restore Button Script for Register -->
+  <script>
+    const minimizeRegisterBtn = document.getElementById("minimizeRegister");
+    const registerCard = document.querySelector(".admin-register-card");
+    const showRegisterBtn = document.getElementById("showRegisterCard");
+
+    // Minimize card
+    minimizeRegisterBtn.addEventListener("click", () => {
+      // Start card animation
+      registerCard.classList.remove("restoring");
+      registerCard.classList.add("minimizing");
+
+      // Animate restore button in
+      showRegisterBtn.classList.remove("hidden");
+      showRegisterBtn.classList.remove("hiding");
+      showRegisterBtn.classList.add("showing");
+
+      // When card animation ends
+      registerCard.addEventListener(
+        "animationend",
+        () => {
+          registerCard.classList.remove("minimizing");
+          registerCard.classList.add("hidden");
+        },
+        { once: true }
+      );
+    });
+
+    // Restore card
+    showRegisterBtn.addEventListener("click", () => {
+      // Start card restore animation
+      registerCard.classList.remove("hidden");
+      registerCard.classList.remove("minimizing");
+      registerCard.classList.add("restoring");
+
+      // Animate restore button out
+      showRegisterBtn.classList.remove("showing");
+      showRegisterBtn.classList.add("hiding");
+
+      registerCard.addEventListener(
+        "animationend",
+        () => {
+          registerCard.classList.remove("restoring");
+          // Hide restore button after hiding animation ends
+          showRegisterBtn.classList.add("hidden");
+          showRegisterBtn.classList.remove("hiding");
+        },
+        { once: true }
+      );
+    });
+  </script>
+
+  <!-- Google Maps API -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyANqelbBkmgnv0RiQBjJlcmoGfnYcGdD4A&callback=initMap">
+  </script>
+
+  <script>
+    function initMap() {
+      const location = { lat: 14.085799766541024, lng: 121.52599151627959 };
+      new google.maps.Map(document.getElementById("map"), {
+        center: location,
+        zoom: 12,
+        mapId: "d5ab5536f117e609f66ddf0c",
+        disableDefaultUI: true
+      });
+    }
+  </script>
+
+</body>
+
+</html>

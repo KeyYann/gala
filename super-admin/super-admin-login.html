@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>GALA - Super Admin Login</title>
+    <link rel="icon" href="assets/img/branding/wordmark-1.png" type="image/png" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"/>
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+
+  <body class="superadmin-login-body">
+    <!-- Google Map Background -->
+    <div id="map"></div>
+
+    <!-- Floating Login Card -->
+    <div class="superadmin-login-card">
+      <!-- Minimize Button -->
+      <button id="minimizeCard" 
+          class="absolute top-3 right-3 w-9 h-9 flex items-center justify-center 
+                 rounded-full text-gray-700 text-xl font-bold 
+                 hover:bg-gray-300 transition">
+        &minus;
+      </button>
+
+      <div class="superadmin-login-header">
+        <img src="assets/img/branding/wordmark-1.png" alt="GALA Logo" class="w-20">
+        <h2 class="superadmin-login-title">Super Admin Login</h2>
+      </div>
+
+      <form id="superAdminLoginForm" class="superadmin-login-form">
+        <div>
+          <label for="email" class="superadmin-login-label">Email</label>
+          <input type="email" id="email" class="superadmin-login-input" placeholder="email" required>
+        </div>
+
+        <div class="relative">
+          <label for="password" class="superadmin-login-label">Password</label>
+          <input type="password" id="password" class="superadmin-login-input pr-10" placeholder="password" required>
+
+          <!-- Eye icon toggle -->
+          <button type="button" id="togglePassword" class="absolute right-3 top-9">
+            <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden text-gray-500 hover:text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+
+            <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500 hover:text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.956 9.956 0 012.003-3.368M6.414 6.414A9.953 9.953 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.958 9.958 0 01-4.457 5.594M3 3l18 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="superadmin-login-button-wrapper">
+          <button type="submit" class="superadmin-login-button">Login</button>
+        </div>
+      </form>
+
+      <p class="superadmin-login-footer">Create super-admin account? <a href="super-admin-register.html" class="superadmin-login-link page-transition">Register here</a></p>
+    </div>
+
+    <!-- Floating Login Button -->
+    <button id="showLoginCard" class="hidden">Login</button>
+
+    <!-- Firebase Logic -->
+    <script type="module" src="/super-admin/assets/js/script.js"></script>
+
+    <!-- Eye Toggle Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const togglePassword = document.getElementById("togglePassword");
+        const passwordInput = document.getElementById("password");
+        const eyeOpen = document.getElementById("eyeOpen");
+        const eyeClosed = document.getElementById("eyeClosed");
+
+        togglePassword.addEventListener("click", () => {
+          const isHidden = passwordInput.type === "password";
+          passwordInput.type = isHidden ? "text" : "password";
+          eyeOpen.classList.toggle("hidden", !isHidden);
+          eyeClosed.classList.toggle("hidden", isHidden);
+        });
+      });
+    </script>
+
+    <!-- Minimize/Restore Script -->
+    <script>
+      const minimizeBtn = document.getElementById("minimizeCard");
+      const card = document.querySelector(".superadmin-login-card");
+      const showLoginBtn = document.getElementById("showLoginCard");
+
+      minimizeBtn.addEventListener("click", () => {
+        card.classList.remove("restoring");
+        card.classList.add("minimizing");
+
+        showLoginBtn.classList.remove("hidden");
+        showLoginBtn.classList.remove("hiding");
+        showLoginBtn.classList.add("showing");
+
+        card.addEventListener("animationend", () => {
+          card.classList.remove("minimizing");
+          card.classList.add("hidden");
+        }, { once: true });
+      });
+
+      showLoginBtn.addEventListener("click", () => {
+        card.classList.remove("hidden");
+        card.classList.remove("minimizing");
+        card.classList.add("restoring");
+
+        showLoginBtn.classList.remove("showing");
+        showLoginBtn.classList.add("hiding");
+
+        card.addEventListener("animationend", () => {
+          card.classList.remove("restoring");
+          showLoginBtn.classList.add("hidden");
+          showLoginBtn.classList.remove("hiding");
+        }, { once: true });
+      });
+    </script>
+
+    <script>
+      document.querySelectorAll(".page-transition").forEach(link => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const card = document.querySelector(".superadmin-login-card");
+
+          // animate minimize
+          card.classList.remove("restoring");
+          card.classList.add("minimizing");
+
+          // wait for animation to finish then redirect
+          card.addEventListener("animationend", () => {
+            window.location.href = link.href + "?restore=true"; 
+          }, { once: true });
+        });
+      });
+
+      // If restore flag is set, animate restore
+      window.addEventListener("DOMContentLoaded", () => {
+        const card = document.querySelector(".superadmin-login-card");
+
+        if (window.location.search.includes("restore=true")) {
+          card.classList.remove("hidden");
+          card.classList.add("restoring");
+        } else {
+          // Normal page load ease-in
+          card.classList.add("card-ease-in");
+        }
+      });
+    </script>
+
+    <!-- Google Maps API Restricted Access-->
+    <script async
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyANqelbBkmgnv0RiQBjJlcmoGfnYcGdD4A&callback=initMap">
+    </script>
+    <script>
+      function initMap() {
+        const location = { lat: 14.0858, lng: 121.5260 };
+        new google.maps.Map(document.getElementById("map"), {
+          center: location,
+          zoom: 12,
+          mapId: "d5ab5536f117e6094ea86312",
+          disableDefaultUI: true
+        });
+      }
+    </script>
+
+    <script>
+      function preventBack() {
+        history.pushState(null, "", location.href);
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        preventBack();
+      });
+
+      window.addEventListener("popstate", (event) => {
+        preventBack();
+      });
+    </script>
+  </body>
+</html>

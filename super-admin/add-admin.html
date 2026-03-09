@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GALA - Add Admin Account</title>
+  <link rel="icon" href="assets/img/branding/wordmark-1.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="/super-admin/assets/css/style.css" />
+</head>
+<body>
+  <div class="add-admin-page">
+    <a href="/super-admin/index.html" class="back-button">
+      <i class="fas fa-arrow-left"></i> Back
+    </a>
+
+    <div class="admin-form-wrapper">
+      <h2 class="admin-form-title">Add Admin Account</h2>
+      <form id="addAdminForm">
+        <div class="admin-form-group">
+          <label for="lastName">Last Name</label>
+          <input type="text" name="lastName" id="lastName" required />
+        </div>
+        <div class="admin-form-group">
+          <label for="firstName">First Name</label>
+          <input type="text" name="firstName" id="firstName" required />
+        </div>
+        <div class="admin-form-group">
+          <label for="middleInitial">Middle Initial (Optional)</label>
+          <input type="text" name="middleInitial" id="middleInitial" maxlength="1" />
+        </div>
+        <div class="admin-form-group">
+          <label for="municipality">Assigned Municipality</label>
+          <select name="municipality" id="municipality" required>
+            <option value="">Select Municipality</option>
+            <!-- Options will be loaded from Firestore -->
+          </select>
+        </div>
+        <div class="admin-form-group">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" required />
+        </div>
+
+        <!-- Password Field with Toggle -->
+        <div class="admin-form-group relative">
+          <label for="password">Password</label>
+          <input type="password" name="password" id="password" class="pr-10" required />
+          <button type="button" id="togglePassword" class="eye-toggle-btn">
+            <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg" class="eye-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg" class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.956 9.956 0 012.003-3.368M6.414 6.414A9.953 9.953 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.958 9.958 0 01-4.457 5.594M3 3l18 18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Confirm Password Field with Toggle -->
+        <div class="admin-form-group relative">
+          <label for="confirmPassword">Confirm Password</label>
+          <input type="password" name="confirmPassword" id="confirmPassword" class="pr-10" required />
+          <button type="button" id="toggleConfirmPassword" class="eye-toggle-btn">
+            <svg id="confirmEyeOpen" xmlns="http://www.w3.org/2000/svg" class="eye-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <svg id="confirmEyeClosed" xmlns="http://www.w3.org/2000/svg" class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13.875 18.825A10.05 10.05 0 0112 19c-4.477 0-8.268-2.943-9.542-7a9.956 9.956 0 012.003-3.368M6.414 6.414A9.953 9.953 0 0112 5c4.477 0 8.268 2.943 9.542 7a9.958 9.958 0 01-4.457 5.594M3 3l18 18" />
+            </svg>
+          </button>
+        </div>
+
+        <button type="submit" class="admin-form-button">Create Admin Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase logic -->
+  <script type="module" src="/super-admin/assets/js/script.js"></script>
+
+  <!-- Password Toggle Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const togglePassword = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("password");
+      const eyeOpen = document.getElementById("eyeOpen");
+      const eyeClosed = document.getElementById("eyeClosed");
+
+      togglePassword.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        eyeOpen.classList.toggle("hidden", !isHidden);
+        eyeClosed.classList.toggle("hidden", isHidden);
+      });
+
+      const toggleConfirmPassword = document.getElementById("toggleConfirmPassword");
+      const confirmInput = document.getElementById("confirmPassword");
+      const confirmEyeOpen = document.getElementById("confirmEyeOpen");
+      const confirmEyeClosed = document.getElementById("confirmEyeClosed");
+
+      toggleConfirmPassword.addEventListener("click", () => {
+        const isHidden = confirmInput.type === "password";
+        confirmInput.type = isHidden ? "text" : "password";
+        confirmEyeOpen.classList.toggle("hidden", !isHidden);
+        confirmEyeClosed.classList.toggle("hidden", isHidden);
+      });
+    });
+  </script>
+</body>
+</html>

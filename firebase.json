@@ -1,0 +1,58 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      { "source": "/login", "destination": "/login.html" },
+      { "source": "/addsite", "destination": "/addsite.html" },
+      { "source": "/admin-register", "destination": "/admin-register.html" },
+      { "source": "/edit-profile", "destination": "/edit-profile.html" },
+      { "source": "/edit-site", "destination": "/edit-site.html" },
+      { "source": "/feedback", "destination": "/feedback.html" },
+      { "source": "/reports-analytics", "destination": "/reports-analytics.html" },
+
+      { "source": "/assets/add-admin", "destination": "/assets/add-admin.html" },
+      { "source": "/assets/analytics", "destination": "/assets/analytics.html" },
+      { "source": "/assets/edit-admin", "destination": "/assets/edit-admin.html" },
+      { "source": "/assets/index", "destination": "/assets/index.html" },
+      { "source": "/assets/municipalities", "destination": "/assets/municipalities.html" },
+      { "source": "/assets/pending", "destination": "/assets/pending.html" },
+      { "source": "/assets/site-approvals", "destination": "/assets/site-approvals.html" },
+      { "source": "/assets/site-categories", "destination": "/assets/site-categories.html" },
+      { "source": "/assets/site-details", "destination": "/assets/site-details.html" },
+      { "source": "/assets/sites", "destination": "/assets/sites.html" },
+      { "source": "/assets/update-alert", "destination": "/assets/update-alert.html" },
+
+      { "source": "/super-admin/login", "destination": "/super-admin-login.html" },
+      { "source": "/super-admin/register", "destination": "/super-admin-register.html" }
+    ],
+    "redirects": [
+      { "source": "/login.html", "destination": "/login", "type": 301 },
+      { "source": "/addsite.html", "destination": "/addsite", "type": 301 },
+      { "source": "/admin-register.html", "destination": "/admin-register", "type": 301 },
+      { "source": "/edit-profile.html", "destination": "/edit-profile", "type": 301 },
+      { "source": "/edit-site.html", "destination": "/edit-site", "type": 301 },
+      { "source": "/feedback.html", "destination": "/feedback", "type": 301 },
+      { "source": "/reports-analytics.html", "destination": "/reports-analytics", "type": 301 },
+
+      { "source": "/assets/add-admin.html", "destination": "/assets/add-admin", "type": 301 },
+      { "source": "/assets/analytics.html", "destination": "/assets/analytics", "type": 301 },
+      { "source": "/assets/edit-admin.html", "destination": "/assets/edit-admin", "type": 301 },
+      { "source": "/assets/index.html", "destination": "/assets/index", "type": 301 },
+      { "source": "/assets/municipalities.html", "destination": "/assets/municipalities", "type": 301 },
+      { "source": "/assets/pending.html", "destination": "/assets/pending", "type": 301 },
+      { "source": "/assets/site-approvals.html", "destination": "/assets/site-approvals", "type": 301 },
+      { "source": "/assets/site-categories.html", "destination": "/assets/site-categories", "type": 301 },
+      { "source": "/assets/site-details.html", "destination": "/assets/site-details", "type": 301 },
+      { "source": "/assets/sites.html", "destination": "/assets/sites", "type": 301 },
+      { "source": "/assets/update-alert.html", "destination": "/assets/update-alert", "type": 301 },
+
+      { "source": "/super-admin-login.html", "destination": "/super-admin/login", "type": 301 },
+      { "source": "/super-admin-register.html", "destination": "/super-admin/register", "type": 301 }
+    ]
+  }
+}

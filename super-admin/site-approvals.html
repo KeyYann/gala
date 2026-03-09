@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GALA | Site Approvals</title>
+    <link rel="icon" href="assets/img/branding/wordmark-1.png" type="image/png" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/super-admin/assets/css/style.css" />
+  </head>
+
+  <body class="superadmin-body">
+    <header class="superadmin-header">
+      <img src="assets/img/branding/wordmark-1.png" alt="GALA Logo" />
+      <h1 class="superadmin-title">Super Admin Dashboard</h1>
+    </header>
+
+    <main class="superadmin-main">
+      <nav class="superadmin-sidebar">
+        <div>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'index.html'); window.location.href='index.html';">
+            <i class="fas fa-users-cog"></i><span>Manage Admins</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'sites.html'); window.location.href='sites.html';">
+            <i class="fas fa-map"></i><span>All Sites</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'site-categories.html'); window.location.href='site-categories.html';">
+            <i class="fas fa-layer-group"></i><span>Site Categories</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'municipalities.html'); window.location.href='municipalities.html';">
+            <i class="fas fa-city"></i><span>Municipalities</span>
+          </button>
+          <button class="nav-btn active" onclick="setActive(this); localStorage.setItem('activeNav', 'site-approvals.html'); window.location.href='site-approvals.html';">
+            <i class="fas fa-check-circle"></i><span>Site Approvals</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'analytics.html'); window.location.href='analytics.html';">
+            <i class="fas fa-chart-line"></i><span>Site Analytics</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'pending.html'); window.location.href='pending.html';">
+            <i class="fas fa-user-clock"></i><span>Pending Accounts</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'update-alert.html'); window.location.href='update-alert.html';">
+            <i class="fas fa-bell"></i><span>Update Alert</span>
+          </button>
+        </div>
+
+        <div class="superadmin-profile relative">
+          <div class="profile-info flex items-start justify-between">
+            <!-- Left: Name + Email -->
+            <div>
+              <div class="profile-name">Super Admin</div>
+              <div class="profile-email loading text-xs text-gray-500" id="superAdminEmail">Loading</div>
+            </div>
+
+            <!-- Cog button -->
+            <button id="settingsBtn" class="relative">
+              <i class="fas fa-cog text-gray-600 hover:text-gray-800 cursor-pointer"></i>
+            </button>
+
+            <!-- Pop-up bubble -->
+            <div id="settingsMenu"
+                class="absolute -right-3 top-0 -translate-y-8 mb-3 w-44 bg-white border border-gray-200 
+                        rounded-lg shadow-lg hidden z-50">
+              <ul class="py-2 text-sm text-gray-700">
+                <li>
+                  <button id="changePasswordBtn"
+                    class="w-full text-left px-4 py-2 hover:bg-gray-100">Change Password</button>
+                </li>
+              </ul>
+              <!-- Small arrow -->
+              <div class="absolute right-3 -bottom-2 w-3 h-3 bg-white border-r border-b border-gray-200 rotate-45"></div>
+            </div>
+          </div>
+
+          <a href="/super-admin/super-admin-login.html" class="logout-btn">Logout</a>
+        </div>
+      </nav>
+
+      <!-- Content Area -->
+      <section class="superadmin-content">
+        <h2 class="text-2xl font-semibold mb-4">Site Approvals</h2>
+        <p class="text-gray-600">View and approve site submissions from municipal admins.</p>
+
+        <!-- Placeholder Table -->
+        <div class="mt-6 overflow-x-auto">
+          <table class="min-w-full table-auto border-collapse border border-gray-300">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="border border-gray-300 px-4 py-2 text-left">Site Name</th>
+                <th class="border border-gray-300 px-4 py-2 text-left">Municipality</th>
+                <th class="border border-gray-300 px-4 py-2 text-left">Submitted By</th>
+                <th class="border border-gray-300 px-4 py-2 text-left">Date Submitted</th>
+                <th class="border border-gray-300 px-4 py-2 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="approvalTableBody">
+              <tr>
+                <td colspan="5" class="text-center text-gray-500 py-6">
+                  No pending site approvals.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Firebase Logic -->
+    <script type="module" src="/super-admin/assets/js/script.js"></script>
+
+    <!-- Sidebar Highlight Script -->
+    <script>
+      function setActive(element) {
+        const buttons = document.querySelectorAll(".nav-btn");
+        buttons.forEach(btn => btn.classList.remove("active"));
+        element.classList.add("active");
+      }
+
+      // Highlight current page on load
+      document.addEventListener("DOMContentLoaded", () => {
+        const activePage = localStorage.getItem("activeNav");
+        const buttons = document.querySelectorAll(".nav-btn");
+
+        buttons.forEach(btn => {
+          const onclick = btn.getAttribute("onclick");
+          if (onclick && onclick.includes(activePage)) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GALA</title>
+  <link rel="icon" href="assets/img/branding/wordmark.png" type="image/png" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="login-body">
+  <!-- Background Google Map -->
+  <div id="map"></div>
+
+  <!-- Login Card on top of map -->
+    <div class="login-card">
+        <!-- Minimize Button -->
+        <button id="minimizeCard" 
+            class="absolute top-3 right-3 w-9 h-9 flex items-center justify-center 
+                    rounded-full text-gray-700 text-xl font-bold 
+                    hover:bg-gray-300 transition">
+            &minus;
+        </button>
+
+        <div class="login-header">
+            <img src="./assets/img/branding/wordmark.png" alt="GALA Logo" class="login-logo" width="175" height="57" />
+            <h2 class="login-title">Sign in to your account</h2>
+        </div>
+        <form class="login-form">
+            <div>
+            <label for="email" class="login-label">Email</label>
+            <input type="email" id="email" name="email" required class="login-input" placeholder="Email" />
+            </div>
+            <div class="relative">
+            <label for="password" class="login-label">Password</label>
+            <input type="password" id="password" name="password" required class="login-input" placeholder="Password" />
+
+            <!-- Eye icon toggle -->
+            <button type="button" id="togglePassword" class="absolute right-3 top-9">
+                <svg id="eyeOpen" xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 hidden text-gray-500 hover:text-gray-700" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 
+                    8.268 2.943 9.542 7-1.274 4.057-5.065 
+                    7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                </svg>
+
+                <svg id="eyeClosed" xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5 text-gray-500 hover:text-gray-700" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M13.875 18.825A10.05 10.05 0 0112 
+                    19c-4.477 0-8.268-2.943-9.542-7a9.956 
+                    9.956 0 012.003-3.368M6.414 
+                    6.414A9.953 9.953 0 0112 5c4.477 
+                    0 8.268 2.943 9.542 7a9.958 
+                    9.958 0 01-4.457 5.594M3 3l18 18" />
+                </svg>
+            </button>
+            </div>
+            <div class="login-options flex justify-end">
+                <a href="auth-reset-password.html" class="forgot-link">Forgot password?</a>
+            </div>
+            <div class="login-button-wrapper">
+                <button type="submit" class="login-button">Log in</button>
+            </div>
+        </form>
+        <div class="login-footer">
+            Don't have an account?
+            <a href="admin-register.html" class="signup-link page-transition">Sign up</a>
+        </div>
+    </div>
+
+    <!-- Floating Login Button (hidden by default when card is visible) -->
+    <button id="showLoginCard" class="hidden">Login</button>
+
+  <!-- Firebase Logic -->
+  <script type="module" src="assets/js/script.js"></script>
+
+  <!-- Eye Toggle Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const togglePassword = document.getElementById("togglePassword");
+      const passwordInput = document.getElementById("password");
+      const eyeOpen = document.getElementById("eyeOpen");
+      const eyeClosed = document.getElementById("eyeClosed");
+
+      togglePassword.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        eyeOpen.classList.toggle("hidden", !isHidden);
+        eyeClosed.classList.toggle("hidden", isHidden);
+      });
+    });
+  </script>
+
+  <!-- Transition Script (fixed for login page) -->
+  <script>
+    document.querySelectorAll(".page-transition").forEach(link => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        const card = document.querySelector(".login-card");
+        card.classList.remove("restoring");
+        card.classList.add("minimizing");
+        card.addEventListener("animationend", () => {
+          window.location.href = link.href + "?restore=true";
+        }, { once: true });
+      });
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.location.search.includes("restore=true")) {
+        const card = document.querySelector(".login-card");
+        card.classList.remove("hidden");
+        card.classList.add("restoring");
+      }
+    });
+  </script>
+
+  <!-- Minimize/Restore Button Script -->
+  <script>
+      const minimizeBtn = document.getElementById("minimizeCard");
+      const card = document.querySelector(".login-card");
+      const showLoginBtn = document.getElementById("showLoginCard");
+
+      // Minimize card
+      minimizeBtn.addEventListener("click", () => {
+          // Start card animation
+          card.classList.remove("restoring");
+          card.classList.add("minimizing");
+
+          // Animate login button in
+          showLoginBtn.classList.remove("hidden");
+          showLoginBtn.classList.remove("hiding");
+          showLoginBtn.classList.add("showing");
+
+          // When card animation ends
+          card.addEventListener("animationend", () => {
+              card.classList.remove("minimizing");
+              card.classList.add("hidden");
+          }, { once: true });
+      });
+
+      // Restore card
+      showLoginBtn.addEventListener("click", () => {
+          // Start card restore animation
+          card.classList.remove("hidden");
+          card.classList.remove("minimizing");
+          card.classList.add("restoring");
+
+          // Animate login button out
+          showLoginBtn.classList.remove("showing");
+          showLoginBtn.classList.add("hiding");
+
+          card.addEventListener("animationend", () => {
+              card.classList.remove("restoring");
+              // Hide login button after hiding animation ends
+              showLoginBtn.classList.add("hidden");
+              showLoginBtn.classList.remove("hiding");
+          }, { once: true });
+      });
+  </script>
+
+  <!-- Google Maps API (Restricted) -->
+  <script async
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyANqelbBkmgnv0RiQBjJlcmoGfnYcGdD4A&callback=initMap">
+  </script>
+
+  <script>
+    function initMap() {
+      const location = { lat: 14.085799766541024, lng: 121.52599151627959 };
+      new google.maps.Map(document.getElementById("map"), {
+        center: location,
+        zoom: 12,
+        mapId: "d5ab5536f117e609f66ddf0c",
+        disableDefaultUI: true
+      });
+    }
+  </script>
+
+  <script>
+    function preventBack() {
+      history.pushState(null, "", location.href);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      preventBack();
+    });
+
+    window.addEventListener("popstate", (event) => {
+      preventBack();
+    });
+  </script>
+
+</body>
+
+</html>

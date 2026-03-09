@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GALA | Manage Admins</title>
+    <link rel="icon" href="assets/img/branding/wordmark-1.png" type="image/png" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/super-admin/assets/css/style.css" />
+  </head>
+
+  <body class="superadmin-body">
+    <header class="superadmin-header flex items-center justify-between px-6 py-3 bg-white shadow-md">
+      <!-- Left: Logo + Title -->
+      <div class="flex items-center gap-3">
+        <img src="assets/img/branding/wordmark-1.png" alt="GALA Logo" class="w-20 h-auto object-contain" />
+        <h1 class="superadmin-title text-lg font-semibold">Super Admin Dashboard</h1>
+      </div>
+
+      <!-- Right: Download Icon with Tooltip -->
+      <div class="relative group cursor-pointer">
+        <a href="assets/docs/GALA-SuperAdmin-Manual.pdf" download>
+          <!-- Use a smaller, minimalistic SVG for clean design -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-[#2563eb] hover:text-[#1e40af]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+          </svg>
+        </a>
+        <div class="absolute -top-8 right-0 w-max p-2 bg-gray-800 text-white text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          Click to download user manual
+        </div>
+      </div>
+    </header>
+
+    <main class="superadmin-main">
+      <nav class="superadmin-sidebar">
+        <div>
+          <button class="nav-btn active" onclick="setActive(this); localStorage.setItem('activeNav', 'index.html'); window.location.href='index.html';">
+            <i class="fas fa-users-cog"></i><span>Manage Admins</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'sites.html'); window.location.href='sites.html';">
+            <i class="fas fa-map"></i><span>All Sites</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'site-categories.html'); window.location.href='site-categories.html';">
+            <i class="fas fa-layer-group"></i><span>Site Categories</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'municipalities.html'); window.location.href='municipalities.html';">
+            <i class="fas fa-city"></i><span>Municipalities</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'site-approvals.html'); window.location.href='site-approvals.html';">
+            <i class="fas fa-check-circle"></i><span>Site Approvals</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'analytics.html'); window.location.href='analytics.html';">
+            <i class="fas fa-chart-line"></i><span>Site Analytics</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'pending.html'); window.location.href='pending.html';">
+            <i class="fas fa-user-clock"></i><span>Pending Accounts</span>
+          </button>
+          <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav', 'update-alert.html'); window.location.href='update-alert.html';">
+            <i class="fas fa-bell"></i><span>Update Alert</span>
+          </button>
+        </div>
+
+        <div class="superadmin-profile relative">
+          <div class="profile-info flex items-start justify-between">
+            <!-- Left: Name + Email -->
+            <div>
+              <div class="profile-name">Super Admin</div>
+              <div class="profile-email loading text-xs text-gray-500" id="superAdminEmail">Loading</div>
+            </div>
+
+            <!-- Cog button -->
+            <button id="settingsBtn" class="relative">
+              <i class="fas fa-cog text-gray-600 hover:text-gray-800 cursor-pointer"></i>
+            </button>
+
+            <!-- Pop-up bubble -->
+            <div id="settingsMenu"
+                class="absolute -right-3 top-0 -translate-y-8 mb-3 w-44 bg-white border border-gray-200 
+                        rounded-lg shadow-lg hidden z-50">
+              <ul class="py-2 text-sm text-gray-700">
+                <li>
+                  <button id="changePasswordBtn"
+                    class="w-full text-left px-4 py-2 hover:bg-gray-100">Change Password</button>
+                </li>
+              </ul>
+              <!-- Small arrow -->
+              <div class="absolute right-3 -bottom-2 w-3 h-3 bg-white border-r border-b border-gray-200 rotate-45"></div>
+            </div>
+          </div>
+
+          <a href="/super-admin/super-admin-login.html" class="logout-btn">Logout</a>
+        </div>
+      </nav>
+
+      <section class="superadmin-content">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-xl font-semibold text-[#2563eb]">Admin Management</h2>
+          <button id="addAdminBtn" onclick="window.location.href = '/super-admin/add-admin.html';"
+            class="bg-[#2563eb] text-white px-4 py-2 rounded-md font-medium hover:bg-[#1e40af] transition">
+            Add Admin Account
+          </button>
+        </div>
+
+        <div id="adminTableWrapper" class="overflow-x-auto">
+          <table class="min-w-full bg-white border border-gray-200 rounded-md">
+            <thead class="bg-gray-100 text-left text-sm font-semibold text-gray-700">
+              <tr>
+                <th aria-sort="none" class="px-4 py-3 cursor-pointer" data-sort="name" scope="col" tabindex="0">
+                  Name <i class="fas fa-sort ml-1 text-gray-400"></i>
+                </th>
+                <th aria-sort="none" class="px-4 py-3 cursor-pointer" data-sort="email" scope="col" tabindex="0">
+                  Email Address <i class="fas fa-sort ml-1 text-gray-400"></i>
+                </th>
+                <th aria-sort="none" class="px-4 py-3 cursor-pointer" data-sort="municipality" scope="col" tabindex="0">
+                  Assigned Municipality <i class="fas fa-sort ml-1 text-gray-400"></i>
+                </th>
+                <th aria-sort="none" class="px-4 py-3 cursor-pointer" data-sort="account_status" scope="col" tabindex="0">
+                  Account Status <i class="fas fa-sort ml-1 text-gray-400"></i>
+                </th>
+                <th aria-sort="none" class="px-4 py-3 cursor-pointer" data-sort="created_at" scope="col" tabindex="0">
+                  Date Created <i class="fas fa-sort ml-1 text-gray-400"></i>
+                </th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="text-sm text-gray-600">
+              <tr id="noAdminsRow">
+                <td colspan="6" class="text-center py-4 text-gray-500">There are currently no admin accounts.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Firebase Logic -->
+    <script type="module" src="/super-admin/assets/js/script.js" defer></script>
+
+    <script>
+      // Active sidebar tab persistence
+      function setActive(element) {
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        element.classList.add('active');
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const currentPage = window.location.pathname.split("/").pop();
+        const storedPage = localStorage.getItem("activeNav");
+
+        if (currentPage === storedPage) {
+          document.querySelectorAll('.nav-btn').forEach(btn => {
+            if (btn.onclick && btn.onclick.toString().includes(currentPage)) {
+              btn.classList.add('active');
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+
+</html>

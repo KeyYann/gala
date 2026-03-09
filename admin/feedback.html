@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GALA | User Feedback</title>
+
+  <link rel="icon" href="assets/img/branding/wordmark.png" type="image/png" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body class="admin-body">
+
+  <!-- HEADER -->
+  <header class="admin-header">
+    <div class="header-brand">
+      <img src="./assets/img/branding/wordmark.png" alt="GALA Logo" width="70" height="50" />
+      <h1 class="dashboard-title">Administrator Dashboard</h1>
+    </div>
+  </header>
+
+  <main class="admin-main">
+
+    <!-- SIDEBAR -->
+    <nav class="admin-sidebar">
+      <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav','index.html'); window.location.href='index.html';">
+        <i class="fas fa-map-marker-alt"></i><span>Manage Sites</span>
+      </button>
+
+      <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav','addsite.html'); window.location.href='addsite.html';">
+        <i class="fas fa-plus"></i><span>Add New Site</span>
+      </button>
+
+      <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav','reports-analytics.html'); window.location.href='reports-analytics.html';">
+        <i class="fas fa-chart-bar"></i><span>Reports & Analytics</span>
+      </button>
+
+      <button class="nav-btn active" onclick="setActive(this); localStorage.setItem('activeNav','feedback.html'); window.location.href='feedback.html';">
+        <i class="far fa-comment-dots"></i><span>User Feedback</span>
+      </button>
+
+      <button class="nav-btn" onclick="setActive(this); localStorage.setItem('activeNav','edit-profile.html'); window.location.href='edit-profile.html';">
+        <i class="fas fa-user-cog"></i><span>Edit Profile</span>
+      </button>
+
+      <div class="admin-profile">
+        <div class="profile-info">
+          <div>
+            <div class="profile-name">Retrieving</div>
+            <div class="profile-email loading" id="adminEmail">Loading</div>
+          </div>
+        </div>
+        <a href="login.html" class="logout-btn">Logout</a>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <section class="admin-content">
+
+      <div class="admin-toolbar mb-6">
+        <h2 class="section-title">User Feedback</h2>
+      </div>
+
+      <!-- FEEDBACK SECTION -->
+      <section class="bg-white rounded-2xl shadow p-6 overflow-y-auto h-full">
+        <h3 class="font-semibold text-lg mb-6 text-gray-800 border-b pb-3">
+          Feedback Overview
+        </h3>
+
+        <!-- Dynamic feedback -->
+        <div id="feedbackTableBody" class="space-y-4 text-gray-500">
+          Loading feedback...
+        </div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+  <!-- Firebase Logic -->
+  <script type="module" src="assets/js/script.js"></script>
+
+  <script>
+    function setActive(element) {
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const currentPage = window.location.pathname.split("/").pop();
+      const storedPage = localStorage.getItem("activeNav");
+      if (currentPage === storedPage) {
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          if (btn.onclick && btn.onclick.toString().includes(currentPage)) {
+            btn.classList.add('active');
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

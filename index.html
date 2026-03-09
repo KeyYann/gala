@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Download App | GALA</title>
+  <link rel="icon" href="assets/img/branding/wordmark.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+  body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 1rem;
+    box-sizing: border-box;
+  }
+  .download-wrapper {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+  }
+  .download-wrapper img {
+    width: 160px; 
+  }
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #111827;
+  }
+  p {
+    font-size: 1rem;
+    color: #374151;
+    margin-bottom: 2rem;
+  }
+  .download-btn {
+    display: inline-block;
+    padding: 0.9rem 1.5rem;
+    background-color: #609966;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 0.75rem;
+    transition: background-color 0.3s;
+  }
+  .download-btn:hover {
+    background-color: #256032;
+  }
+  .note {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: #6b7280;
+  }
+  @media (max-width: 500px) {
+    .download-wrapper {
+      padding: 1.5rem;
+    }
+    .download-wrapper img {
+      width: 120px; 
+    }
+    h2 {
+      font-size: 1.4rem;
+    }
+    p {
+      font-size: 0.95rem;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="download-wrapper">
+    <img src="assets/img/branding/wordmark.png" alt="GALA Logo">
+    <h2>Download the GALA App</h2>
+    <p>Get the latest version of the GALA mobile app and explore historical and cultural sites on the go.</p>
+    <a id="downloadBtn" class="download-btn" download> Loading APK... </a>
+    <p class="note">Make sure to enable installation from unknown sources in your device settings.</p>
+  </div>
+
+  <script type="module" src="assets/js/script.js"></script>
+</body>
+</html>
